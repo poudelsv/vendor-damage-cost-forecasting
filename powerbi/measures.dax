@@ -6,3 +6,10 @@
 -- Preventable Exposure = SUMX(FILTER(preventable_exposure, TRUE()), preventable_exposure[preventable_exposure_usd])
 -- Discrepancy Rate = DIVIDE(COUNTROWS(FILTER(audits, audits[discrepancy_type] <> "match")), COUNTROWS(audits))
 -- Repeat Issue Rate = DIVIDE(COUNTROWS(FILTER(audits, audits[repeat_operational_issue] = "Yes")), COUNTROWS(audits))
+
+-- Added 2026-12-05: exposure for one process, for the process-level cards.
+Exposure aircraft_cleaning =
+CALCULATE (
+    SUM ( Incidents[damage_cost_usd] ),
+    Incidents[process] = "Aircraft Cleaning"
+)
