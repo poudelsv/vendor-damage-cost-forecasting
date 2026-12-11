@@ -14,3 +14,9 @@ FROM incidents GROUP BY month ORDER BY month;
 -- 5. Vendor scorecard
 SELECT vendor_id, COUNT(*) AS incidents, ROUND(AVG(damage_cost_usd),2) AS avg_cost, ROUND(SUM(damage_cost_usd),2) AS total_cost
 FROM incidents GROUP BY vendor_id ORDER BY total_cost DESC;
+-- Catering — costliest vendors (added 2026-12-11)
+-- Catering: costliest vendors by total damage.
+SELECT vendor_id, COUNT(*) AS incidents,
+  ROUND(SUM(damage_cost_usd), 2) AS total_cost
+FROM incidents WHERE process = 'Catering'
+GROUP BY vendor_id ORDER BY total_cost DESC;
