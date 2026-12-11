@@ -1,6 +1,6 @@
 """Severity mix by process.
 
-Added 2026-12-07: a process can look cheap on average while carrying a
+Added 2026-12-11: a process can look cheap on average while carrying a
 long tail of Severe incidents. This splits each process by severity so
 the scorecard shows the tail, not just the mean. All inputs SYNTHETIC.
 """
