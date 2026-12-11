@@ -14,9 +14,9 @@ CALCULATE (
     Incidents[process] = "Aircraft Cleaning"
 )
 
--- Added 2026-12-11: exposure for one process, for the process-level cards.
-Exposure fueling =
+-- Added 2026-12-11: exposure for Severe incidents only.
+Exposure Severe =
 CALCULATE (
     SUM ( Incidents[damage_cost_usd] ),
-    Incidents[process] = "Fueling"
+    Incidents[severity] = "Severe"
 )
