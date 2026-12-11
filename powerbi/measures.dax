@@ -14,9 +14,9 @@ CALCULATE (
     Incidents[process] = "Aircraft Cleaning"
 )
 
--- Added 2026-12-11: exposure for Severe incidents only.
-Exposure Severe =
+-- Added 2026-12-11: average damage cost for one process.
+Avg Cost fueling =
 CALCULATE (
-    SUM ( Incidents[damage_cost_usd] ),
-    Incidents[severity] = "Severe"
+    AVERAGE ( Incidents[damage_cost_usd] ),
+    Incidents[process] = "Fueling"
 )
