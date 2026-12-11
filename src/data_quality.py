@@ -1,6 +1,6 @@
 """Data quality checks for the incident and cost tables.
 
-Added 2026-12-05: run before the pipeline so bad rows fail loudly instead
+Added 2026-12-11: run before the pipeline so bad rows fail loudly instead
 of silently skewing the exposure numbers. Checks: missing costs,
 negative costs, orphan cost rows with no incident, duplicate incident
 ids. All inputs are SYNTHETIC.
