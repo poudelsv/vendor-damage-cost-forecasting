@@ -13,3 +13,10 @@ CALCULATE (
     SUM ( Incidents[damage_cost_usd] ),
     Incidents[process] = "Aircraft Cleaning"
 )
+
+-- Added 2026-12-11: exposure for one process, for the process-level cards.
+Exposure fueling =
+CALCULATE (
+    SUM ( Incidents[damage_cost_usd] ),
+    Incidents[process] = "Fueling"
+)
