@@ -1,5 +1,5 @@
 -- Damage cost breakdown: parts vs labour vs downtime, by damage type.
--- Added 2026-12-07: shows whether a damage type is expensive because of
+-- Added 2026-12-11: shows whether a damage type is expensive because of
 -- parts, labour, or aircraft downtime.
 SELECT i.damage_type,
   ROUND(SUM(d.parts_usd), 2) AS parts_cost,
