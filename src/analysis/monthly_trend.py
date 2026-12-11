@@ -1,6 +1,6 @@
 """Monthly damage trend with rolling average.
 
-Added 2026-12-07: same numbers as sql/monthly_exposure_trend.sql, as a
+Added 2026-12-11: same numbers as sql/monthly_exposure_trend.sql, as a
 reusable Python module for the report generator. Reads the local CSVs;
 all inputs are SYNTHETIC.
 """
