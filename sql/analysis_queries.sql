@@ -26,3 +26,9 @@ SELECT vendor_id, COUNT(*) AS incidents,
   ROUND(SUM(damage_cost_usd), 2) AS total_cost
 FROM incidents WHERE process = 'Pushback & Towing'
 GROUP BY vendor_id ORDER BY total_cost DESC;
+-- Aircraft Cleaning — monthly trend (added 2026-12-13)
+-- Aircraft Cleaning: monthly incident trend.
+SELECT substr(incident_date, 1, 7) AS month, COUNT(*) AS incidents,
+  ROUND(SUM(damage_cost_usd), 2) AS total_cost
+FROM incidents WHERE process = 'Aircraft Cleaning'
+GROUP BY month ORDER BY month;
