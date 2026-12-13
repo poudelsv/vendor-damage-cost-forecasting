@@ -21,9 +21,9 @@ CALCULATE (
     Incidents[process] = "Fueling"
 )
 
--- Added 2026-12-12: average damage cost for one process.
-Avg Cost ramp_loading =
+-- Added 2026-12-12: exposure for Minor incidents only.
+Exposure Minor =
 CALCULATE (
-    AVERAGE ( Incidents[damage_cost_usd] ),
-    Incidents[process] = "Ramp Loading"
+    SUM ( Incidents[damage_cost_usd] ),
+    Incidents[severity] = "Minor"
 )
