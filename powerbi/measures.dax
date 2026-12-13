@@ -27,3 +27,10 @@ CALCULATE (
     AVERAGE ( Incidents[damage_cost_usd] ),
     Incidents[process] = "Baggage Handling"
 )
+
+-- Added 2026-12-13: average damage cost for one process.
+Avg Cost aircraft_cleaning =
+CALCULATE (
+    AVERAGE ( Incidents[damage_cost_usd] ),
+    Incidents[process] = "Aircraft Cleaning"
+)
