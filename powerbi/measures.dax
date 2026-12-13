@@ -21,9 +21,9 @@ CALCULATE (
     Incidents[process] = "Fueling"
 )
 
--- Added 2026-12-12: exposure for Minor incidents only.
-Exposure Minor =
+-- Added 2026-12-12: exposure for Major incidents only.
+Exposure Major =
 CALCULATE (
     SUM ( Incidents[damage_cost_usd] ),
-    Incidents[severity] = "Minor"
+    Incidents[severity] = "Major"
 )
