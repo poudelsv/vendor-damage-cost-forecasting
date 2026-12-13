@@ -20,3 +20,9 @@ SELECT vendor_id, COUNT(*) AS incidents,
   ROUND(SUM(damage_cost_usd), 2) AS total_cost
 FROM incidents WHERE process = 'Catering'
 GROUP BY vendor_id ORDER BY total_cost DESC;
+-- Pushback & Towing — costliest vendors (added 2026-12-12)
+-- Pushback & Towing: costliest vendors by total damage.
+SELECT vendor_id, COUNT(*) AS incidents,
+  ROUND(SUM(damage_cost_usd), 2) AS total_cost
+FROM incidents WHERE process = 'Pushback & Towing'
+GROUP BY vendor_id ORDER BY total_cost DESC;
