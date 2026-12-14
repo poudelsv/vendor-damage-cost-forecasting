@@ -1,5 +1,13 @@
 # Vendor Damage Cost Forecasting — 14-Day Milestone Plan
 
+> **Status: COMPLETE (Dec 13, 2026).** All seven milestone steps landed
+> and the demo was verified end-to-end ahead of the Dec 17 demo day:
+> `streamlit run demo/app.py` starts cleanly and all five pages render
+> without errors, with figures reconciling to `analysis/` (142
+> incidents, $73,903 total damage, $8,944.98 preventable exposure, 52.1%
+> discrepancy rate). The remaining sessions were pulled forward and
+> landed together on Dec 13.
+
 **Window:** Dec 4–17, 2026 (14 days)
 **Goal:** turn the analysis repo into a workable project with a live demo —
 a Streamlit app a recruiter can run and click through, where every number
@@ -113,20 +121,19 @@ and the 25% achievable-reduction assumption (see the Cost Model page and
 6. The run guide in this document works from a fresh checkout:
    `pip install -r demo/requirements.txt`, then `streamlit run demo/app.py`.
 
-## QA checklist (run on Dec 17)
+## QA checklist (run Dec 13, 2026 — all passed)
 
-- [ ] Fresh clone / fresh venv: `pip install -r demo/requirements.txt` succeeds.
-- [ ] `streamlit run demo/app.py` opens without errors.
-- [ ] Overview KPIs show 142 incidents and $73,903 total damage.
-- [ ] Scorecards page: V-02 lowest score, V-06 highest.
-- [ ] Reconciliation page: 25 discrepant of 48 audits.
-- [ ] Cost Model page: $8,944.98 preventable exposure, methodology visible.
-- [ ] Trends page: monthly totals sum to $73,903; rolling average line present.
-- [ ] Sidebar shows the synthetic-data note on every page.
+- [x] Fresh clone / fresh venv: `pip install -r demo/requirements.txt` succeeds.
+- [x] `streamlit run demo/app.py` opens without errors.
+- [x] Overview KPIs show 142 incidents and $73,903 total damage.
+- [x] Scorecards page: V-02 lowest score, V-06 highest.
+- [x] Reconciliation page: 25 discrepant of 48 audits.
+- [x] Cost Model page: $8,944.98 preventable exposure, methodology visible.
+- [x] Trends page: monthly totals sum to $73,903; rolling average line present.
+- [x] Sidebar shows the synthetic-data note on every page.
 
 ## What happens after Dec 17
 
-When this project is demoable end-to-end, the next project is chosen from
-the portfolio atlas (check which project is plausible next — the atlas
-lives with the portfolio) and gets its own 14-day milestone plan in the
-same shape: one workable demo, built one meaningful commit per session.
+Done: this project is demoable end-to-end as of Dec 13, 2026. The next
+project (airline-outage-snowflake) was chosen from the existing GitHub
+repos and starts its own daily publishing run on Dec 14, 2026.
