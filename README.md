@@ -15,7 +15,7 @@ data/*.csv ──> src/ingest.py ──> PostgreSQL (or SQLite fallback)
                      ├─> src/scorecards.py   vendor scorecards (cost, frequency, discrepancy rate)
                      └─> scripts/build_workbook.py ──> excel/*.xlsx
 powerbi/ + tableau/ ──> dashboard definitions (DAX / calculated fields)
-scripts/daily_contribution.py ──> daily synthetic batches (see below)
+demo/ ──> Streamlit demo (5 pages, numbers computed from data/*.csv)
 ```
 
 ## Findings (synthetic replication, Jan–Jun 2025 sample period)
@@ -37,13 +37,47 @@ DATABASE_URL=postgresql://user:pass@localhost:5432/vendor_damage python -m src.i
 
 Outputs land in `analysis/` (`cost_model.json`, `exposure_by_process.csv`, `preventable_exposure.csv`, `reconciliation.json`, `vendor_scorecards.csv`, `vendor_damage.sqlite`) and `excel/Vendor_Damage_Cost_Forecasting.xlsx`.
 
+## Demo (Streamlit)
+
+The whole analysis is clickable in a browser. From the repo root:
+
+```bash
+pip install -r demo/requirements.txt
+streamlit run demo/app.py
+```
+
+Five pages, every number computed from the synthetic sample CSVs in
+`data/` at render time (the only fixed numbers are the documented model
+constants: the 2-incidents-per-month baseline and the 25%
+achievable-reduction assumption):
+
+| Page | Shows |
+| --- | --- |
+| Overview | Headline KPIs (142 incidents, $73,903 total damage, $8,944.98 preventable exposure) and annualised expected exposure by process |
+| Vendor Scorecards | Per-vendor scorecard (same formula as `src/scorecards.py`) and the repeat-issue watchlist |
+| Reconciliation | Audit discrepancies by type, vendor and process (25 of 48 audits, 52.1%), plus the discrepant audit rows |
+| Cost Model | Preventable exposure by vendor+process group and how the number is built |
+| Trends | Monthly incidents and cost with a 3-month rolling average |
+
+All data is SYNTHETIC sample data — not real Delta records. Verified
+end-to-end on Dec 13, 2026: the app starts headlessly and all five pages
+render without errors, with figures reconciling to the pipeline outputs
+in `analysis/`.
+
 ## Stack
 
 Python, SQL, PostgreSQL (SQLite fallback for local runs), Excel (openpyxl), Power BI (DAX in `powerbi/measures.dax`), Tableau (calculated fields in `tableau/README.md`), cost modeling, variance analysis, vendor scorecards, audit reconciliation, loss-prevention forecasting.
 
-## Daily automation
+## Project status
 
-`scripts/daily_contribution.py` — one run per day picks a random N (20–60) of small synthetic daily batches under `data/daily/YYYY-MM-DD/`, commits each separately, and pushes **once** at the end. It is idempotent per day and refuses to run with no git remote. See `CRON_SETUP.md` for the cron line (~09:00 America/Chicago). The cron is **not** created yet — the remote does not exist.
+Complete as of Dec 13, 2026 — pipeline, analysis, workbook, dashboard
+definitions, and the five-page Streamlit demo are all in place and
+verified. The demo was built session by session under
+`docs/roadmap-14-day.md` (Dec 4–17 plan, finished ahead of schedule),
+with daily meaningful-commit automation (`scripts/meaningful_daily.py`)
+landing one milestone step plus small analysis/docs commits per work
+session through Dec 13. No further daily automation runs against this
+repo.
 
 ## Disclaimer
 
